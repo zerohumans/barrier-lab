@@ -1,7 +1,8 @@
+# changed barrier
 name: barrier
 on: [push, pull_request]
 jobs:
   x:
     runs-on: ubuntu-latest
     steps:
-      - run: echo barrier
+      - run: echo barrier2

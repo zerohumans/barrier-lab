@@ -1,0 +1,25 @@
+merge_queue:
+  mode: parallel
+  max_parallel_checks: 2
+scopes:
+  source:
+    files:
+      api:
+        include:
+          - api/**/*
+      web:
+        include:
+          - web/**/*
+    manual: null
+  barrier_files:
+    include:
+      - .github/workflows/**
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = ci
+    batch_size: 2
+    batch_max_wait_time: 5 s
+    merge_method: merge
